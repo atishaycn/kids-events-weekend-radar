@@ -1,0 +1,172 @@
+.radar-page {
+  background:
+    radial-gradient(circle at top, rgba(81, 151, 237, 0.12), transparent 24%),
+    linear-gradient(180deg, #eef4fa 0%, #f4f7fb 35%, #e8edf2 100%);
+}
+
+.radar-shell {
+  width: min(calc(100% - 32px), 1360px);
+  margin: 0 auto;
+  padding: 20px 0 52px;
+}
+
+.radar-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  padding-bottom: 24px;
+}
+
+.radar-header h1 {
+  margin: 12px 0 0;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.07em;
+}
+
+.radar-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.radar-summary span,
+.rail-list span,
+.shortcut-list span,
+.legend {
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 30, 43, 0.1);
+  background: rgba(255, 255, 255, 0.78);
+  color: rgba(19, 30, 43, 0.72);
+}
+
+.radar-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.34fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.filter-rail,
+.schedule-panel {
+  border: 1px solid rgba(19, 30, 43, 0.1);
+  border-radius: 30px;
+  background: rgba(248, 251, 255, 0.8);
+  box-shadow: 0 20px 60px rgba(48, 70, 98, 0.06);
+}
+
+.filter-rail {
+  padding: 20px;
+}
+
+.rail-block + .rail-block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(19, 30, 43, 0.08);
+}
+
+.rail-list,
+.shortcut-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.schedule-panel {
+  overflow: hidden;
+}
+
+.schedule-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid rgba(19, 30, 43, 0.08);
+}
+
+.schedule-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.schedule-table {
+  padding: 0 18px 18px;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(90px, 0.75fr));
+  gap: 14px;
+  align-items: center;
+  padding: 18px 6px;
+  border-bottom: 1px solid rgba(19, 30, 43, 0.08);
+}
+
+.schedule-row-head {
+  padding-top: 16px;
+  padding-bottom: 14px;
+  color: rgba(19, 30, 43, 0.56);
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.schedule-row strong,
+.schedule-row span,
+.schedule-row-head span {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.schedule-row p {
+  margin: 6px 0 0;
+  color: rgba(19, 30, 43, 0.64);
+  font-family: "Outfit", sans-serif;
+}
+
+@media (max-width: 980px) {
+  .radar-header,
+  .radar-panel,
+  .schedule-head {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .radar-summary {
+    justify-content: flex-start;
+  }
+
+  .schedule-row,
+  .schedule-row-head {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .schedule-row span:nth-child(4),
+  .schedule-row span:nth-child(5),
+  .schedule-row span:nth-child(6),
+  .schedule-row-head span:nth-child(4),
+  .schedule-row-head span:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .radar-shell {
+    width: min(calc(100% - 20px), 1360px);
+  }
+
+  .schedule-row,
+  .schedule-row-head {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-row span,
+  .schedule-row-head span {
+    display: block;
+  }
+}

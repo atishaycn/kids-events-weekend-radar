@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekend Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/weekend-radar.css" />
+  </head>
+  <body class="radar-page">
+    <main class="radar-shell">
+      <header class="radar-header">
+        <div>
+          <a class="page-back" href="https://github.com/atishaycn">Back to all concepts</a>
+          <span class="eyebrow">Concept 03 · Planner and scanner</span>
+          <h1>Weekend Radar</h1>
+        </div>
+        <div class="radar-summary">
+          <span>6 nearby events</span>
+          <span>2 free options</span>
+          <span>Best range 1.2 to 6.1 miles</span>
+        </div>
+      </header>
+
+      <section class="radar-panel">
+        <aside class="filter-rail">
+          <div class="rail-block">
+            <span class="eyebrow">Neighborhoods</span>
+            <div class="rail-list" id="radarNeighborhoods"></div>
+          </div>
+          <div class="rail-block">
+            <span class="eyebrow">Useful shortcuts</span>
+            <div class="shortcut-list">
+              <span>Free today</span>
+              <span>Under 3 miles</span>
+              <span>Afternoon only</span>
+              <span>Ages 4-8</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="schedule-panel">
+          <div class="schedule-head">
+            <div>
+              <span class="eyebrow">Fast comparison</span>
+              <h2>Scan by timing, travel, and availability</h2>
+            </div>
+            <span class="legend">Updated for this week</span>
+          </div>
+          <div class="schedule-table">
+            <div class="schedule-row schedule-row-head">
+              <span>Event</span>
+              <span>When</span>
+              <span>Distance</span>
+              <span>Price</span>
+              <span>Spots</span>
+            </div>
+            <div id="scheduleRows"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="data/events.js"></script>
+    <script>
+      const neighborhoods = window.kidsEvents.neighborhoods;
+      const events = window.kidsEvents.events;
+
+      document.getElementById("radarNeighborhoods").innerHTML = neighborhoods
+        .map((item) => `<span>${item}</span>`)
+        .join("");
+
+      document.getElementById("scheduleRows").innerHTML = events
+        .map(
+          (event) => `
+            <article class="schedule-row">
+              <div>
+                <strong>${event.title}</strong>
+                <p>${event.category} · Ages ${event.ageRange}</p>
+              </div>
+              <span>${event.date}<br />${event.time}</span>
+              <span>${event.distance}</span>
+              <span>${event.price}</span>
+              <span>${event.spots}</span>
+            </article>
+          `
+        )
+        .join("");
+    </script>
+  </body>
+</html>
